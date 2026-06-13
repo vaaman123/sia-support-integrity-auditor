@@ -1,0 +1,8 @@
+{
+  "total_tickets": 20000,
+  "mismatched": 12878,
+  "mismatch_rate_pct": 64.39,
+  "hidden_crisis": 12878,
+  "false_alarm": 0,
+  "avg_confidence": 0.922
+}

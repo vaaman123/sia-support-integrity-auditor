@@ -1,0 +1,528 @@
+[
+  {
+    "ticket_id": "TKT-100000",
+    "assigned_priority": "High",
+    "inferred_severity": "Medium",
+    "mismatch_type": "False Alarm",
+    "severity_delta": "-1",
+    "feature_evidence": [
+      {
+        "signal": "resolution_time",
+        "value": "43.0 hours",
+        "interpretation": "Resolution time 43h \u2014 within normal range for stated priority.",
+        "source_field": "Resolution_Time_Hours"
+      },
+      {
+        "signal": "channel_and_category",
+        "value": "Channel: Web Form | Category: General Inquiry",
+        "interpretation": "Ticket submitted via Web Form \u2014 standard intake channel. Category 'General Inquiry' \u2014 standard inquiry type.",
+        "source_field": "Ticket_Channel + Issue_Category"
+      }
+    ],
+    "constraint_analysis": "The ticket was assigned 'High' priority, yet evidence suggests 'Medium' is more appropriate given category is low-urgency General Inquiry; no critical urgency keywords detected in description. This constitutes a False Alarm: resource allocation is inflated relative to actual need. Correcting this frees agent bandwidth for genuinely critical issues.",
+    "confidence": 0.9586
+  },
+  {
+    "ticket_id": "TKT-100001",
+    "assigned_priority": "High",
+    "inferred_severity": "Medium",
+    "mismatch_type": "False Alarm",
+    "severity_delta": "-1",
+    "feature_evidence": [
+      {
+        "signal": "keyword_critical",
+        "value": "crash",
+        "weight": "HIGH \u2014 critical urgency terms detected in ticket text",
+        "source_field": "Ticket_Description + Ticket_Subject"
+      },
+      {
+        "signal": "resolution_time",
+        "value": "41.0 hours",
+        "interpretation": "Resolution time 41h \u2014 within normal range for stated priority.",
+        "source_field": "Resolution_Time_Hours"
+      },
+      {
+        "signal": "channel_and_category",
+        "value": "Channel: Chat | Category: Technical",
+        "interpretation": "Ticket submitted via Chat \u2014 standard intake channel. Category 'Technical' is associated with elevated business impact.",
+        "source_field": "Ticket_Channel + Issue_Category"
+      }
+    ],
+    "constraint_analysis": "The ticket was assigned 'High' priority, yet evidence suggests 'Medium' is more appropriate given low urgency signal across all features. This constitutes a False Alarm: resource allocation is inflated relative to actual need. Correcting this frees agent bandwidth for genuinely critical issues.",
+    "confidence": 0.9254
+  },
+  {
+    "ticket_id": "TKT-100002",
+    "assigned_priority": "High",
+    "inferred_severity": "Medium",
+    "mismatch_type": "False Alarm",
+    "severity_delta": "-1",
+    "feature_evidence": [
+      {
+        "signal": "keyword_high",
+        "value": "issue",
+        "weight": "MEDIUM \u2014 problem-indicator terms detected",
+        "source_field": "Ticket_Description + Ticket_Subject"
+      },
+      {
+        "signal": "resolution_time",
+        "value": "7.0 hours",
+        "interpretation": "Resolution time 7h \u2014 within normal range for stated priority.",
+        "source_field": "Resolution_Time_Hours"
+      },
+      {
+        "signal": "channel_and_category",
+        "value": "Channel: Web Form | Category: Account",
+        "interpretation": "Ticket submitted via Web Form \u2014 standard intake channel. Category 'Account' \u2014 standard inquiry type.",
+        "source_field": "Ticket_Channel + Issue_Category"
+      }
+    ],
+    "constraint_analysis": "The ticket was assigned 'High' priority, yet evidence suggests 'Medium' is more appropriate given fast actual resolution (7h); no critical urgency keywords detected in description. This constitutes a False Alarm: resource allocation is inflated relative to actual need. Correcting this frees agent bandwidth for genuinely critical issues.",
+    "confidence": 0.9692
+  },
+  {
+    "ticket_id": "TKT-100003",
+    "assigned_priority": "Low",
+    "inferred_severity": "Medium",
+    "mismatch_type": "Hidden Crisis",
+    "severity_delta": "+1",
+    "feature_evidence": [
+      {
+        "signal": "keyword_critical",
+        "value": "failed",
+        "weight": "HIGH \u2014 critical urgency terms detected in ticket text",
+        "source_field": "Ticket_Description + Ticket_Subject"
+      },
+      {
+        "signal": "resolution_time",
+        "value": "41.0 hours",
+        "interpretation": "Resolution time 41h \u2014 within normal range for stated priority.",
+        "source_field": "Resolution_Time_Hours"
+      },
+      {
+        "signal": "channel_and_category",
+        "value": "Channel: Web Form | Category: Technical",
+        "interpretation": "Ticket submitted via Web Form \u2014 standard intake channel. Category 'Technical' is associated with elevated business impact.",
+        "source_field": "Ticket_Channel + Issue_Category"
+      }
+    ],
+    "constraint_analysis": "The ticket was assigned 'Low' priority, but semantic analysis infers 'Medium' severity based on elevated semantic urgency score across NLP and resolution-time signals. This constitutes a Hidden Crisis: the true urgency of the customer's situation is obscured by an underestimated label. Left unaddressed, this mismatch risks SLA breach and potential customer churn.",
+    "confidence": 0.9688
+  },
+  {
+    "ticket_id": "TKT-100008",
+    "assigned_priority": "High",
+    "inferred_severity": "Medium",
+    "mismatch_type": "False Alarm",
+    "severity_delta": "-1",
+    "feature_evidence": [
+      {
+        "signal": "keyword_critical",
+        "value": "failed",
+        "weight": "HIGH \u2014 critical urgency terms detected in ticket text",
+        "source_field": "Ticket_Description + Ticket_Subject"
+      },
+      {
+        "signal": "keyword_high",
+        "value": "cannot",
+        "weight": "MEDIUM \u2014 problem-indicator terms detected",
+        "source_field": "Ticket_Description + Ticket_Subject"
+      },
+      {
+        "signal": "resolution_time",
+        "value": "65.0 hours",
+        "interpretation": "Long resolution time (65h) \u2014 above-average wait, indicating non-trivial issue.",
+        "source_field": "Resolution_Time_Hours"
+      },
+      {
+        "signal": "channel_and_category",
+        "value": "Channel: Web Form | Category: Technical",
+        "interpretation": "Ticket submitted via Web Form \u2014 standard intake channel. Category 'Technical' is associated with elevated business impact.",
+        "source_field": "Ticket_Channel + Issue_Category"
+      }
+    ],
+    "constraint_analysis": "The ticket was assigned 'High' priority, yet evidence suggests 'Medium' is more appropriate given low urgency signal across all features. This constitutes a False Alarm: resource allocation is inflated relative to actual need. Correcting this frees agent bandwidth for genuinely critical issues.",
+    "confidence": 0.8928
+  },
+  {
+    "ticket_id": "TKT-100009",
+    "assigned_priority": "Low",
+    "inferred_severity": "Medium",
+    "mismatch_type": "Hidden Crisis",
+    "severity_delta": "+1",
+    "feature_evidence": [
+      {
+        "signal": "resolution_time",
+        "value": "110.0 hours",
+        "interpretation": "Extremely long resolution (110h). Suggests underlying complexity or neglect consistent with higher severity.",
+        "source_field": "Resolution_Time_Hours"
+      },
+      {
+        "signal": "channel_and_category",
+        "value": "Channel: Web Form | Category: General Inquiry",
+        "interpretation": "Ticket submitted via Web Form \u2014 standard intake channel. Category 'General Inquiry' \u2014 standard inquiry type.",
+        "source_field": "Ticket_Channel + Issue_Category"
+      }
+    ],
+    "constraint_analysis": "The ticket was assigned 'Low' priority, but semantic analysis infers 'Medium' severity based on unusually long resolution time (110h). This constitutes a Hidden Crisis: the true urgency of the customer's situation is obscured by an underestimated label. Left unaddressed, this mismatch risks SLA breach and potential customer churn.",
+    "confidence": 0.974
+  },
+  {
+    "ticket_id": "TKT-100010",
+    "assigned_priority": "Low",
+    "inferred_severity": "Medium",
+    "mismatch_type": "Hidden Crisis",
+    "severity_delta": "+1",
+    "feature_evidence": [
+      {
+        "signal": "resolution_time",
+        "value": "92.0 hours",
+        "interpretation": "Long resolution time (92h) \u2014 above-average wait, indicating non-trivial issue.",
+        "source_field": "Resolution_Time_Hours"
+      },
+      {
+        "signal": "channel_and_category",
+        "value": "Channel: Email | Category: General Inquiry",
+        "interpretation": "Ticket submitted via Email \u2014 standard intake channel. Category 'General Inquiry' \u2014 standard inquiry type.",
+        "source_field": "Ticket_Channel + Issue_Category"
+      }
+    ],
+    "constraint_analysis": "The ticket was assigned 'Low' priority, but semantic analysis infers 'Medium' severity based on unusually long resolution time (92h). This constitutes a Hidden Crisis: the true urgency of the customer's situation is obscured by an underestimated label. Left unaddressed, this mismatch risks SLA breach and potential customer churn.",
+    "confidence": 0.9831
+  },
+  {
+    "ticket_id": "TKT-100011",
+    "assigned_priority": "Low",
+    "inferred_severity": "Medium",
+    "mismatch_type": "Hidden Crisis",
+    "severity_delta": "+1",
+    "feature_evidence": [
+      {
+        "signal": "keyword_high",
+        "value": "issue",
+        "weight": "MEDIUM \u2014 problem-indicator terms detected",
+        "source_field": "Ticket_Description + Ticket_Subject"
+      },
+      {
+        "signal": "resolution_time",
+        "value": "64.0 hours",
+        "interpretation": "Long resolution time (64h) \u2014 above-average wait, indicating non-trivial issue.",
+        "source_field": "Resolution_Time_Hours"
+      },
+      {
+        "signal": "channel_and_category",
+        "value": "Channel: Chat | Category: Account",
+        "interpretation": "Ticket submitted via Chat \u2014 standard intake channel. Category 'Account' \u2014 standard inquiry type.",
+        "source_field": "Ticket_Channel + Issue_Category"
+      }
+    ],
+    "constraint_analysis": "The ticket was assigned 'Low' priority, but semantic analysis infers 'Medium' severity based on elevated semantic urgency score across NLP and resolution-time signals. This constitutes a Hidden Crisis: the true urgency of the customer's situation is obscured by an underestimated label. Left unaddressed, this mismatch risks SLA breach and potential customer churn.",
+    "confidence": 0.893
+  },
+  {
+    "ticket_id": "TKT-100012",
+    "assigned_priority": "Critical",
+    "inferred_severity": "Medium",
+    "mismatch_type": "False Alarm",
+    "severity_delta": "-2",
+    "feature_evidence": [
+      {
+        "signal": "keyword_critical",
+        "value": "failed",
+        "weight": "HIGH \u2014 critical urgency terms detected in ticket text",
+        "source_field": "Ticket_Description + Ticket_Subject"
+      },
+      {
+        "signal": "resolution_time",
+        "value": "10.0 hours",
+        "interpretation": "Resolution time 10h \u2014 within normal range for stated priority.",
+        "source_field": "Resolution_Time_Hours"
+      },
+      {
+        "signal": "channel_and_category",
+        "value": "Channel: Web Form | Category: Technical",
+        "interpretation": "Ticket submitted via Web Form \u2014 standard intake channel. Category 'Technical' is associated with elevated business impact.",
+        "source_field": "Ticket_Channel + Issue_Category"
+      }
+    ],
+    "constraint_analysis": "The ticket was assigned 'Critical' priority, yet evidence suggests 'Medium' is more appropriate given low urgency signal across all features. This constitutes a False Alarm: resource allocation is inflated relative to actual need. Correcting this frees agent bandwidth for genuinely critical issues.",
+    "confidence": 0.9747
+  },
+  {
+    "ticket_id": "TKT-100014",
+    "assigned_priority": "Low",
+    "inferred_severity": "High",
+    "mismatch_type": "Hidden Crisis",
+    "severity_delta": "+2",
+    "feature_evidence": [
+      {
+        "signal": "keyword_critical",
+        "value": "failed",
+        "weight": "HIGH \u2014 critical urgency terms detected in ticket text",
+        "source_field": "Ticket_Description + Ticket_Subject"
+      },
+      {
+        "signal": "resolution_time",
+        "value": "5.0 hours",
+        "interpretation": "Very fast resolution (5h) \u2014 suggests issue was simpler than stated priority implies.",
+        "source_field": "Resolution_Time_Hours"
+      },
+      {
+        "signal": "channel_and_category",
+        "value": "Channel: Chat | Category: Billing",
+        "interpretation": "Ticket submitted via Chat \u2014 standard intake channel. Category 'Billing' \u2014 standard inquiry type.",
+        "source_field": "Ticket_Channel + Issue_Category"
+      }
+    ],
+    "constraint_analysis": "The ticket was assigned 'Low' priority, but semantic analysis infers 'High' severity based on elevated semantic urgency score across NLP and resolution-time signals. This constitutes a Hidden Crisis: the true urgency of the customer's situation is obscured by an underestimated label. Left unaddressed, this mismatch risks SLA breach and potential customer churn.",
+    "confidence": 0.9663
+  },
+  {
+    "ticket_id": "TKT-100015",
+    "assigned_priority": "Low",
+    "inferred_severity": "Medium",
+    "mismatch_type": "Hidden Crisis",
+    "severity_delta": "+1",
+    "feature_evidence": [
+      {
+        "signal": "resolution_time",
+        "value": "49.0 hours",
+        "interpretation": "Long resolution time (49h) \u2014 above-average wait, indicating non-trivial issue.",
+        "source_field": "Resolution_Time_Hours"
+      },
+      {
+        "signal": "channel_and_category",
+        "value": "Channel: Email | Category: General Inquiry",
+        "interpretation": "Ticket submitted via Email \u2014 standard intake channel. Category 'General Inquiry' \u2014 standard inquiry type.",
+        "source_field": "Ticket_Channel + Issue_Category"
+      }
+    ],
+    "constraint_analysis": "The ticket was assigned 'Low' priority, but semantic analysis infers 'Medium' severity based on elevated semantic urgency score across NLP and resolution-time signals. This constitutes a Hidden Crisis: the true urgency of the customer's situation is obscured by an underestimated label. Left unaddressed, this mismatch risks SLA breach and potential customer churn.",
+    "confidence": 0.9714
+  },
+  {
+    "ticket_id": "TKT-100018",
+    "assigned_priority": "Low",
+    "inferred_severity": "Medium",
+    "mismatch_type": "Hidden Crisis",
+    "severity_delta": "+1",
+    "feature_evidence": [
+      {
+        "signal": "resolution_time",
+        "value": "24.0 hours",
+        "interpretation": "Resolution time 24h \u2014 within normal range for stated priority.",
+        "source_field": "Resolution_Time_Hours"
+      },
+      {
+        "signal": "channel_and_category",
+        "value": "Channel: Chat | Category: Billing",
+        "interpretation": "Ticket submitted via Chat \u2014 standard intake channel. Category 'Billing' \u2014 standard inquiry type.",
+        "source_field": "Ticket_Channel + Issue_Category"
+      }
+    ],
+    "constraint_analysis": "The ticket was assigned 'Low' priority, but semantic analysis infers 'Medium' severity based on elevated semantic urgency score across NLP and resolution-time signals. This constitutes a Hidden Crisis: the true urgency of the customer's situation is obscured by an underestimated label. Left unaddressed, this mismatch risks SLA breach and potential customer churn.",
+    "confidence": 0.9705
+  },
+  {
+    "ticket_id": "TKT-100020",
+    "assigned_priority": "Medium",
+    "inferred_severity": "Low",
+    "mismatch_type": "False Alarm",
+    "severity_delta": "-1",
+    "feature_evidence": [
+      {
+        "signal": "resolution_time",
+        "value": "14.0 hours",
+        "interpretation": "Resolution time 14h \u2014 within normal range for stated priority.",
+        "source_field": "Resolution_Time_Hours"
+      },
+      {
+        "signal": "channel_and_category",
+        "value": "Channel: Email | Category: Account",
+        "interpretation": "Ticket submitted via Email \u2014 standard intake channel. Category 'Account' \u2014 standard inquiry type.",
+        "source_field": "Ticket_Channel + Issue_Category"
+      }
+    ],
+    "constraint_analysis": "The ticket was assigned 'Medium' priority, yet evidence suggests 'Low' is more appropriate given no critical urgency keywords detected in description. This constitutes a False Alarm: resource allocation is inflated relative to actual need. Correcting this frees agent bandwidth for genuinely critical issues.",
+    "confidence": 0.9312
+  },
+  {
+    "ticket_id": "TKT-100021",
+    "assigned_priority": "Medium",
+    "inferred_severity": "Low",
+    "mismatch_type": "False Alarm",
+    "severity_delta": "-1",
+    "feature_evidence": [
+      {
+        "signal": "keyword_high",
+        "value": "cannot",
+        "weight": "MEDIUM \u2014 problem-indicator terms detected",
+        "source_field": "Ticket_Description + Ticket_Subject"
+      },
+      {
+        "signal": "resolution_time",
+        "value": "2.0 hours",
+        "interpretation": "Very fast resolution (2h) \u2014 suggests issue was simpler than stated priority implies.",
+        "source_field": "Resolution_Time_Hours"
+      },
+      {
+        "signal": "channel_and_category",
+        "value": "Channel: Web Form | Category: Account",
+        "interpretation": "Ticket submitted via Web Form \u2014 standard intake channel. Category 'Account' \u2014 standard inquiry type.",
+        "source_field": "Ticket_Channel + Issue_Category"
+      }
+    ],
+    "constraint_analysis": "The ticket was assigned 'Medium' priority, yet evidence suggests 'Low' is more appropriate given fast actual resolution (2h); no critical urgency keywords detected in description. This constitutes a False Alarm: resource allocation is inflated relative to actual need. Correcting this frees agent bandwidth for genuinely critical issues.",
+    "confidence": 0.4594
+  },
+  {
+    "ticket_id": "TKT-100022",
+    "assigned_priority": "Low",
+    "inferred_severity": "Medium",
+    "mismatch_type": "Hidden Crisis",
+    "severity_delta": "+1",
+    "feature_evidence": [
+      {
+        "signal": "resolution_time",
+        "value": "120.0 hours",
+        "interpretation": "Extremely long resolution (120h). Suggests underlying complexity or neglect consistent with higher severity.",
+        "source_field": "Resolution_Time_Hours"
+      },
+      {
+        "signal": "channel_and_category",
+        "value": "Channel: Chat | Category: General Inquiry",
+        "interpretation": "Ticket submitted via Chat \u2014 standard intake channel. Category 'General Inquiry' \u2014 standard inquiry type.",
+        "source_field": "Ticket_Channel + Issue_Category"
+      }
+    ],
+    "constraint_analysis": "The ticket was assigned 'Low' priority, but semantic analysis infers 'Medium' severity based on unusually long resolution time (120h). This constitutes a Hidden Crisis: the true urgency of the customer's situation is obscured by an underestimated label. Left unaddressed, this mismatch risks SLA breach and potential customer churn.",
+    "confidence": 0.9739
+  },
+  {
+    "ticket_id": "TKT-100023",
+    "assigned_priority": "Low",
+    "inferred_severity": "Medium",
+    "mismatch_type": "Hidden Crisis",
+    "severity_delta": "+1",
+    "feature_evidence": [
+      {
+        "signal": "keyword_high",
+        "value": "issue",
+        "weight": "MEDIUM \u2014 problem-indicator terms detected",
+        "source_field": "Ticket_Description + Ticket_Subject"
+      },
+      {
+        "signal": "resolution_time",
+        "value": "23.0 hours",
+        "interpretation": "Resolution time 23h \u2014 within normal range for stated priority.",
+        "source_field": "Resolution_Time_Hours"
+      },
+      {
+        "signal": "channel_and_category",
+        "value": "Channel: Email | Category: Account",
+        "interpretation": "Ticket submitted via Email \u2014 standard intake channel. Category 'Account' \u2014 standard inquiry type.",
+        "source_field": "Ticket_Channel + Issue_Category"
+      }
+    ],
+    "constraint_analysis": "The ticket was assigned 'Low' priority, but semantic analysis infers 'Medium' severity based on elevated semantic urgency score across NLP and resolution-time signals. This constitutes a Hidden Crisis: the true urgency of the customer's situation is obscured by an underestimated label. Left unaddressed, this mismatch risks SLA breach and potential customer churn.",
+    "confidence": 0.9419
+  },
+  {
+    "ticket_id": "TKT-100024",
+    "assigned_priority": "Low",
+    "inferred_severity": "Medium",
+    "mismatch_type": "Hidden Crisis",
+    "severity_delta": "+1",
+    "feature_evidence": [
+      {
+        "signal": "resolution_time",
+        "value": "55.0 hours",
+        "interpretation": "Long resolution time (55h) \u2014 above-average wait, indicating non-trivial issue.",
+        "source_field": "Resolution_Time_Hours"
+      },
+      {
+        "signal": "channel_and_category",
+        "value": "Channel: Web Form | Category: General Inquiry",
+        "interpretation": "Ticket submitted via Web Form \u2014 standard intake channel. Category 'General Inquiry' \u2014 standard inquiry type.",
+        "source_field": "Ticket_Channel + Issue_Category"
+      }
+    ],
+    "constraint_analysis": "The ticket was assigned 'Low' priority, but semantic analysis infers 'Medium' severity based on elevated semantic urgency score across NLP and resolution-time signals. This constitutes a Hidden Crisis: the true urgency of the customer's situation is obscured by an underestimated label. Left unaddressed, this mismatch risks SLA breach and potential customer churn.",
+    "confidence": 0.9582
+  },
+  {
+    "ticket_id": "TKT-100027",
+    "assigned_priority": "Low",
+    "inferred_severity": "Medium",
+    "mismatch_type": "Hidden Crisis",
+    "severity_delta": "+1",
+    "feature_evidence": [
+      {
+        "signal": "keyword_critical",
+        "value": "failed",
+        "weight": "HIGH \u2014 critical urgency terms detected in ticket text",
+        "source_field": "Ticket_Description + Ticket_Subject"
+      },
+      {
+        "signal": "resolution_time",
+        "value": "37.0 hours",
+        "interpretation": "Resolution time 37h \u2014 within normal range for stated priority.",
+        "source_field": "Resolution_Time_Hours"
+      },
+      {
+        "signal": "channel_and_category",
+        "value": "Channel: Web Form | Category: Technical",
+        "interpretation": "Ticket submitted via Web Form \u2014 standard intake channel. Category 'Technical' is associated with elevated business impact.",
+        "source_field": "Ticket_Channel + Issue_Category"
+      }
+    ],
+    "constraint_analysis": "The ticket was assigned 'Low' priority, but semantic analysis infers 'Medium' severity based on elevated semantic urgency score across NLP and resolution-time signals. This constitutes a Hidden Crisis: the true urgency of the customer's situation is obscured by an underestimated label. Left unaddressed, this mismatch risks SLA breach and potential customer churn.",
+    "confidence": 0.9655
+  },
+  {
+    "ticket_id": "TKT-100029",
+    "assigned_priority": "Low",
+    "inferred_severity": "Medium",
+    "mismatch_type": "Hidden Crisis",
+    "severity_delta": "+1",
+    "feature_evidence": [
+      {
+        "signal": "resolution_time",
+        "value": "120.0 hours",
+        "interpretation": "Extremely long resolution (120h). Suggests underlying complexity or neglect consistent with higher severity.",
+        "source_field": "Resolution_Time_Hours"
+      },
+      {
+        "signal": "channel_and_category",
+        "value": "Channel: Email | Category: Account",
+        "interpretation": "Ticket submitted via Email \u2014 standard intake channel. Category 'Account' \u2014 standard inquiry type.",
+        "source_field": "Ticket_Channel + Issue_Category"
+      }
+    ],
+    "constraint_analysis": "The ticket was assigned 'Low' priority, but semantic analysis infers 'Medium' severity based on unusually long resolution time (120h). This constitutes a Hidden Crisis: the true urgency of the customer's situation is obscured by an underestimated label. Left unaddressed, this mismatch risks SLA breach and potential customer churn.",
+    "confidence": 0.9616
+  },
+  {
+    "ticket_id": "TKT-100031",
+    "assigned_priority": "Low",
+    "inferred_severity": "Medium",
+    "mismatch_type": "Hidden Crisis",
+    "severity_delta": "+1",
+    "feature_evidence": [
+      {
+        "signal": "resolution_time",
+        "value": "36.0 hours",
+        "interpretation": "Resolution time 36h \u2014 within normal range for stated priority.",
+        "source_field": "Resolution_Time_Hours"
+      },
+      {
+        "signal": "channel_and_category",
+        "value": "Channel: Chat | Category: General Inquiry",
+        "interpretation": "Ticket submitted via Chat \u2014 standard intake channel. Category 'General Inquiry' \u2014 standard inquiry type.",
+        "source_field": "Ticket_Channel + Issue_Category"
+      }
+    ],
+    "constraint_analysis": "The ticket was assigned 'Low' priority, but semantic analysis infers 'Medium' severity based on elevated semantic urgency score across NLP and resolution-time signals. This constitutes a Hidden Crisis: the true urgency of the customer's situation is obscured by an underestimated label. Left unaddressed, this mismatch risks SLA breach and potential customer churn.",
+    "confidence": 0.8527
+  }
+]

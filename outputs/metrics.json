@@ -1,0 +1,23 @@
+{
+  "accuracy": 0.92625,
+  "macro_f1": 0.9186720608685865,
+  "recall_consistent": 0.9193190229459659,
+  "recall_mismatch": 0.9297848244620611,
+  "confusion_matrix": [
+    [
+      1242,
+      109
+    ],
+    [
+      186,
+      2463
+    ]
+  ],
+  "thresholds_met": {
+    "accuracy_\u226583%": true,
+    "macro_f1_\u22650.82": true,
+    "recall_consistent_\u22650.78": true,
+    "recall_mismatch_\u22650.78": true
+  },
+  "signal_agreement": 0.6932
+}
