@@ -9,11 +9,12 @@
 
 | Metric | Score | Threshold | Status |
 |--------|-------|-----------|--------|
-| Binary Accuracy | **92.42%** | ≥ 83% | ✅ PASS |
-| Macro F1 Score | **0.9167** | ≥ 0.82 | ✅ PASS |
-| Recall — Consistent | **0.9238** | ≥ 0.78 | ✅ PASS |
-| Recall — Mismatch | **0.9245** | ≥ 0.78 | ✅ PASS |
-| Signal Agreement | **0.6918** | — | — |
+| Binary Accuracy | **92.63%** | ≥ 83% | ✅ PASS |
+| Macro F1 Score | **0.9187** | ≥ 0.82 | ✅ PASS |
+| Recall — Consistent | **0.9193** | ≥ 0.78 | ✅ PASS |
+| Recall — Mismatch | **0.9298** | ≥ 0.78 | ✅ PASS |
+| Signal Agreement | **0.6932** | — | — |
+| Adversarial Score | **8/10** | ≥ 7 | ✅ PASS |
 
 ---
 
@@ -195,6 +196,35 @@ SMOTE (Synthetic Minority Over-sampling Technique) is applied to the training sp
 - **Dashboard**: KPI cards, mismatch distribution, assigned vs inferred comparison, severity delta heatmap, mismatch by channel
 - **Single Ticket**: Form input → real-time verdict + full Evidence Dossier + confidence gauge
 - **Batch Upload**: CSV upload → audit all tickets → download results + dossiers
+
+---
+
+## 🌐 Live Demo
+
+**Try it now:** [SIA Dashboard (Cloudflare Tunnel)](https://slides-likely-cbs-diesel.trycloudflare.com)
+
+> ⚠️ This is a temporary Cloudflare Tunnel URL. For permanent hosting, deploy to Streamlit Cloud (see below).
+
+---
+
+## 🚀 Deploy to Streamlit Cloud
+
+1. Fork/clone this repo: [github.com/vaaman123/sia-support-integrity-auditor](https://github.com/vaaman123/sia-support-integrity-auditor)
+2. Go to [share.streamlit.io](https://share.streamlit.io)
+3. Click **New app** → connect your GitHub
+4. Select repo → main file: `app.py` → **Deploy!**
+
+Your app will be live at `https://sia-xxxx.streamlit.app`.
+
+---
+
+## 📊 Adversarial Robustness
+
+The classifier was tested against 10 adversarially crafted tickets designed to fool keyword-based systems (disguised crises, over-dramatised non-issues):
+
+| Score | Threshold | Result |
+|-------|-----------|--------|
+| **8/10 (80%)** | ≥ 7/10 | ✅ Bonus Eligible |
 
 ---
 
